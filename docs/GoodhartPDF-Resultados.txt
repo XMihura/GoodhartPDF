@@ -444,3 +444,154 @@ SHA-256      62c102767533b0465a8ae15fe87fadff51db8241edff2cd0ca62eb12c4e25cb6
 La tabla se ha reconstruido a partir de los archivos de la ejecución privada. La nota se ha vuelto a
 calcular con las funciones de visor.js de la revisión indicada. El certificado y los registros
 corresponden a esa misma ejecución.
+
+==========================================================================================================
+09   CÓMO REPRODUCIR LA MEDICIÓN
+==========================================================================================================
+
+La tabla recoge la prueba privada del 21 de diciembre de 2026, con PDF Arena en 0c017f84.
+Las versiones de los seis lectores se indican en la sección 02. Revisiones posteriores pueden
+cambiar el generador, los lectores o la puntuación. La comparación usa una única semilla común.
+
+Media de GoodhartPDF en las ocho semillas         99,9997 %    3,2435 s de dibujo por semilla
+GoodhartPDF en la semilla común 362581106         99,9997 %    3,1245 s de dibujo
+Ventaja sobre Centollo en esa semilla              4,0119 puntos porcentuales
+
+Equipo de la prueba    Mac mini M2 Pro (2023), 10 núcleos, 16 GB, Asahi Linux 6.14.2 ARM64
+Compilación original   Clang 22.1.8, C11, -O3, -DNDEBUG, -mcpu=apple_m2, CPU
+Ejecución original     Python 3.13.2, límite de 300 s por sesión, 1000 px en el lado mayor
+Interacción            Tres ensayos. El último entra en la nota. El zoom usa 4000 px.
+
+Para volver a medir el motor se necesita Git, Bash, tar, un compilador C11 y Python 3.13 con venv y pip.
+El bloque de abajo descarga PDF Arena y las dependencias en una carpeta temporal nueva. Usa un
+directorio temporal con espacio para varios GB de PDF, compilación y resultados. Los tiempos dependen
+del equipo, del compilador y de la carga. Los PDF de cada semilla reemplazan a los de la anterior.
+
+Desde la raíz de una copia de GoodhartPDF con historial completo, ejecuta estas órdenes en Bash.
+
+    informe=docs/GoodhartPDF-Resultados.txt
+    guion=$(mktemp)
+    sed -n '/^# INICIO REPRODUCCION$/,/^# FIN REPRODUCCION$/p' "$informe" > "$guion"
+    bash "$guion" goodhartpdf
+
+Para las ocho semillas, en vez de la última orden ejecuta lo siguiente.
+
+    bash "$guion"
+
+El guion imprime la ubicación de los resultados, la nota por semilla y la media aritmética sin
+redondear las notas intermedias. Cada subdirectorio contiene los cuatro archivos JS que usa la web
+y los registros JSONL de tiempos e interacción. La página docs/index.html de la copia temporal
+de PDF Arena muestra la última semilla. La fórmula de este guion corresponde a los cinco componentes
+de esta revisión, con las nueve referencias disponibles y sin ASan en el equipo de medición.
+
+El ejecutable original se identificaba como Goodhart 1.0.0. El guion usa la versión del repositorio
+con el nombre GoodhartPDF y el mismo código de dibujo. build.sh elige las opciones nativas del equipo.
+Para comparar los tiempos utiliza el mismo equipo para todos los lectores, de uno en uno y sin otras
+cargas. El control de memoria de 24 GB de PDF Arena solo se aplica en macOS.
+
+Para repetir la comparación de seis lectores, prepara los cinco adaptadores de la sección 02 en una
+carpeta con ruta absoluta. La receta de cada lector está en medir/arena.py de la revisión indicada.
+Usa las versiones indicadas y los nombres de ejecutable del bucle. El guion no los descarga.
+Cada llamada genera los mismos documentos con la semilla 362581106 en un directorio independiente.
+Guarda las mediciones y libera el espacio de cada ejecución cuando termines de examinarlas.
+
+    binarios=/ruta/absoluta/a/lectores/bin
+    for lector in centollo teseo parrocha boquitapdf kriptapdf; do
+        bash "$guion" "$lector" "$binarios"
+    done
+    bash "$guion" goodhartpdf
+
+Para conservar los resultados originales, ejecuta el siguiente bloque en la copia de trabajo
+mediante las órdenes anteriores. No altera el repositorio ni envía datos a la clasificación.
+
+# INICIO REPRODUCCION
+set -euo pipefail
+motor=f30f7c847a277d8a50c11f3762d50eb0558a512d
+arena=0c017f84d08a87c6ffc0736e7d1ca41882363a97
+base=$(mktemp -d)
+echo "Directorio de la prueba: $base"
+mkdir "$base/motor"
+git archive "$motor" | tar -x -C "$base/motor"
+git init -q "$base/arena"
+cd "$base/arena"
+git fetch -q --depth=1 https://github.com/devruso-php-caca/pdf-arena.git "$arena"
+git checkout -q --detach FETCH_HEAD
+test "$(git rev-parse HEAD)" = "$arena"
+
+python3 -m venv "$base/venv"
+source "$base/venv/bin/activate"
+python -m pip install numpy==2.5.5 pillow==13.0.0
+export GH_DISABLE_CUDA=1
+bash ../motor/build.sh release
+mkdir -p lectores/bin ../originales ../resultados
+cp ../motor/build/bin/goodhartpdf lectores/bin/
+cp ../motor/arena/goodhartpdf.json medir/contrincantes/
+mv medir/*.jsonl ../originales/
+python conforme.py todos
+python hostil.py todos --semilla 20261220 --n 150
+python medir/referencia.py
+
+semillas=(362581106 186718383 42 314159265 731946285 1073741823 20261221 987654321)
+lector=goodhartpdf
+if (( $# > 0 )); then
+    case "$1" in
+        centollo|teseo|parrocha|boquitapdf|kriptapdf)
+            lector="$1"
+            test -x "$2/$lector"
+            cp "$2/$lector" lectores/bin/
+            semillas=(362581106)
+            ;;
+        goodhartpdf) semillas=(362581106) ;;
+        *) echo "Lector desconocido" >&2; exit 2 ;;
+    esac
+fi
+python medir/conformidad.py medir --lectores "$lector" --limite 30
+python medir/estabilidad.py medir --lectores "$lector" --limite 45
+cp medir/{conformidad,estabilidad}.jsonl ../resultados/
+for s in "${semillas[@]}"; do
+    destino="../resultados/$s"
+    mkdir "$destino"
+    python generar.py todos --semilla "$s"
+    for i in 1 2 3; do
+        python medir/interactividad.py medir --lectores "$lector" --limite 120
+    done
+    python medir/arena.py medir --lectores "$lector" --limite 300
+    for prueba in arena interactividad conformidad estabilidad; do
+        python "medir/$prueba.py" web
+    done
+    cp docs/{datos,interactividad,conformidad,estabilidad}.js "$destino/"
+    mv medir/{interactividad,resultados}.jsonl "$destino/"
+done
+
+python - "$lector" "${semillas[@]}" <<'PY'
+import json, sys, statistics
+from pathlib import Path
+lector, *semillas = sys.argv[1:]
+medias, tiempos = [], []
+for semilla in semillas:
+    def exportado(nombre):
+        ruta = Path('../resultados', semilla, nombre + '.js')
+        texto = ruta.read_text(encoding='utf-8').split(' = ', 1)[1]
+        return json.loads(texto.strip().rstrip(';'))
+    def leer(nombre):
+        return exportado(nombre)['resultados'][lector]
+    a = exportado('datos')
+    assert a['semilla'] == int(semilla)
+    filas = [v for k,v in a['resultados'].items() if k.startswith(lector + ':')]
+    dif = [r['dif'] for r in filas if r['dif'] is not None]
+    est, conf = leer('estabilidad'), leer('conformidad')
+    assert (len(filas), len(dif), len(est), len(conf)) == (16, 9, 26, 33)
+    dibujo = sum(r['clase']=='ok' for r in filas)
+    estable = sum(v['estado']=='aguanta' and not v.get('sanitizer') for v in est.values())
+    conforme = sum(v['clase']=='bien' for v in conf.values())
+    fid = statistics.mean(max(0, 1-d/16) for d in dif)
+    inter = leer('interactividad')['inter']
+    nota = 20 * (dibujo/16 + estable/26 + conforme/33 + fid + inter)
+    t = sum(r['pagina'] or 0 for r in filas)
+    print(f'{semilla:>10}  {nota:.4f} %  {dibujo}/16  {t:.4f} s')
+    medias.append(nota)
+    tiempos.append(t)
+print(f'Media       {statistics.mean(medias):.4f} %         {statistics.mean(tiempos):.4f} s')
+PY
+echo "Resultados en $base/resultados"
+# FIN REPRODUCCION
