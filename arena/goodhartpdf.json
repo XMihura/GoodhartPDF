@@ -1,0 +1,8 @@
+{
+  "id": "goodhartpdf",
+  "orden": 99,
+  "nota": "Motor experimental en C11 especializado en las cargas de PDF Arena",
+  "autor": "XMihura",
+  "repo": "https://github.com/XMihura/GoodhartPDF",
+  "comando": "estandar"
+}

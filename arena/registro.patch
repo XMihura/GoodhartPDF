@@ -1,0 +1,27 @@
+--- a/medir/arena.py
++++ b/medir/arena.py
+@@ -186,6 +186,16 @@
+ def compilar(_args):
+     os.makedirs(BIN, exist_ok=True)
+     trabajos = []
++    goodhartpdf = sorted(glob.glob(os.path.join(ADAPT, 'goodhartpdf', 'src', '*.c')))
++    if goodhartpdf:
++        opciones = ['-std=c11', '-D_POSIX_C_SOURCE=200809L', '-pthread',
++                    '-DNDEBUG', '-O3', '-I', ADAPT]
++        if sys.platform == 'darwin':
++            opciones.append('-D_DARWIN_C_SOURCE')
++        opciones.append('-mcpu=native' if os.uname().machine in ('arm64', 'aarch64') else '-march=native')
++        libs = ['-lm'] + (['-ldl'] if sys.platform.startswith('linux') else [])
++        trabajos.append(('goodhartpdf', ['cc', *opciones, *goodhartpdf, *libs,
++                                       '-o', os.path.join(BIN, 'goodhartpdf')]))
+     pdfium = os.path.join(LECT, 'pdfium')
+     if os.path.exists(os.path.join(pdfium, 'include', 'fpdfview.h')):
+         ver = dict(l.strip().split('=', 1) for l in open(os.path.join(pdfium, 'VERSION')) if '=' in l)
+@@ -654,6 +664,7 @@
+ 
+ **Cómo se mide cada lector.** Cada uno tiene un adaptador en `medir/adaptadores/` que usa su librería directamente. Los lectores se buscan en `lectores/`, fuera de git.
+ 
++- **GoodhartPDF**: motor especializado en C11. Abre el documento una vez y rasteriza en paralelo. Usa rutas específicas para patrones, imágenes, trazos, grupos de transparencia y sombreados, con un intérprete general limitado. Aproxima las curvas, los glifos sin incrustar y la cobertura subpíxel.
+ - **PDFium y Xpdf**: binarios oficiales ([PDFium](https://github.com/bblanchon/pdfium-binaries), [Xpdf](https://www.xpdfreader.com/download.html)). Xpdf no tiene librería: cada paso es un proceso nuevo (`pdfinfo` para abrir y `pdftoppm` para cada página), que vuelve a abrir el documento.
+ - **MuPDF y Ghostscript**: compilados desde su código fuente. Ghostscript dibuja con suavizado (`-dGraphicsAlphaBits=4`), como en los visores.
+ - **SumatraPDF**: solo existe para Windows. Se mide su motor, la copia modificada de MuPDF de su repositorio, compilada en macOS y con los mismos pasos que da la aplicación al abrir (medidas de todas las páginas e índice) y al dibujar (extraer antes el texto y los enlaces). No incluye su ventana, su caché ni las fuentes de Windows.
