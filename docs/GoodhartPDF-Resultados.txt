@@ -1,0 +1,446 @@
+PDF ARENA   /   GOODHARTPDF                                     RESULTADOS PRIVADOS   ·   21 DIC 2026
+==========================================================================================================
+Apple Mac mini M2 Pro (2023)   ·   Asahi Linux ARM64   ·   CPU   ·   1000 px   ·   300 s por sesión
+Motor medido como Goodhart 1.0.0   ·   8 semillas   ·   16 sesiones por semilla   ·   9 con referencia
+
+01   RESUMEN POR SEMILLA
+
+Semilla         Media  Dibujo  Interacción  Fidelidad  Estabilidad  Conformidad  Dibujo (s)
+----------  ---------  ------  -----------  ---------  -----------  -----------  ----------
+362581106   99,9997 %   16/16     100,00 %  99,9986 %        26/26        33/33      3,1245
+186718383   99,9997 %   16/16     100,00 %  99,9986 %        26/26        33/33      3,2326
+42          99,9997 %   16/16     100,00 %  99,9986 %        26/26        33/33      3,2333
+314159265   99,9997 %   16/16     100,00 %  99,9986 %        26/26        33/33      3,2405
+731946285   99,9997 %   16/16     100,00 %  99,9986 %        26/26        33/33      3,2925
+1073741823  99,9997 %   16/16     100,00 %  99,9986 %        26/26        33/33      3,2905
+20261221    99,9997 %   16/16     100,00 %  99,9986 %        26/26        33/33      3,2838
+987654321   99,9997 %   16/16     100,00 %  99,9986 %        26/26        33/33      3,2501
+
+Las ocho semillas suman 128 dibujos válidos de 128. Helipuerto coincide píxel a píxel en las ocho. La suma
+de tiempos de dibujo por semilla promedia 3,2435 s, sin apertura ni escritura del PPM.
+
+La media pondera por igual dibujo, interacción, fidelidad, estabilidad y conformidad. La web redondea a
+enteros. Aquí se conservan decimales para distinguir el 99,9997 % del 100 %. La última columna expresa
+tiempo y no entra directamente en la nota.
+
+La primera semilla se compartió con otros cinco lectores. Solo Goodhart ejecutó las siete restantes en
+esta tanda. Las pruebas de estabilidad, conformidad y fuzzing se ejecutaron una vez por lector.
+
+==========================================================================================================
+02   COMPARACIÓN PRIVADA   /   SEMILLA 362581106
+==========================================================================================================
+
+Lector                 Media  Dibujo  Interacción  Fidelidad  Estabilidad  Conformidad
+-----------------  ---------  ------  -----------  ---------  -----------  -----------
+GoodhartPDF 1.0.0  99,9997 %   16/16     100,00 %  99,9986 %        26/26        33/33
+Centollo 1.0.0     95,9878 %   16/16      80,63 %  99,3090 %        26/26        33/33
+Parrocha 0.1.5     95,4726 %   15/16      89,19 %  94,4229 %        26/26        33/33
+Teseo 0.1.0        94,8668 %   16/16      84,59 %  93,5903 %        25/26        33/33
+KriptaPDF 1.0.0    90,7203 %   16/16      65,72 %  91,7278 %        25/26        33/33
+BoquitaPDF 3.0.0   89,1891 %   12/16      83,48 %  87,4653 %        26/26        33/33
+
+Cada lector se ejecutó por separado en el mismo equipo. Orden de ejecución según los registros de la
+prueba.
+Centollo  >  Teseo  >  Parrocha  >  BoquitaPDF  >  KriptaPDF  >  GoodhartPDF
+
+Esta clasificación corresponde al M2 Pro con Linux. La ronda pública utiliza un M1 Pro con 32 GB y macOS.
+KriptaPDF activa optimizaciones distintas en macOS. GoodhartPDF no tiene resultado oficial.
+
+DIBUJAR   /   Milisegundos por página en la semilla compartida
+
+Prueba              GoodhartPDF  Centollo  Parrocha    Teseo  KriptaPDF  BoquitaPDF
+------------------  -----------  --------  --------  -------  ---------  ----------
+Fractal                    5,36    262,90     34,48    18,84      57,35       61,17
+Gigapíxel               1356,29   3187,78   2257,06  1403,44    2395,28         N/A
+Abismo                   200,81   1214,04   1272,97   740,96     961,56     1282,74
+Malla                     80,02    369,98    224,23   282,55     412,19      436,66
+Infinito p. 1              4,42    146,46     44,39     7,25      24,92       20,38
+Infinito p. 982335         4,64    309,23    227,01    12,87     149,25      140,64
+Infinito p. 999999         4,37    273,26    197,84     7,05     142,80      135,92
+Babel p. 1                 2,42     58,47      8,71    85,11      22,76         N/A
+Babel zoom                 8,34    124,85     63,11   812,70      30,97         N/A
+Oráculo                    7,42    133,32     90,51     6,96      55,83       70,93
+Firmamento                30,34    824,88    447,04    53,23   82384,57      195,85
+Enigma                  1074,26   1570,63   2274,28  1207,96  165501,15    58922,60
+Guiones                    2,95     57,53     15,16     2,40      31,38        7,91
+Ovillo                    65,31    389,16    415,70   136,38    9545,55      189,50
+Cebolla                   45,99    927,82    404,15   167,06  164095,87      240,35
+Helipuerto               231,51   8438,58       N/A  5882,95    2964,71         N/A
+
+N/A   Parrocha · Helipuerto · Página en blanco
+N/A   BoquitaPDF · Gigapíxel · La imagen no sale: la zona que ocupa es de un solo color y solo se ven el
+fondo y las piezas lisas
+N/A   BoquitaPDF · Babel p. 1 · El agujero del cuadro sale relleno: no aplica la regla par-impar con que
+se pinta el patrón
+N/A   BoquitaPDF · Babel zoom · El agujero del cuadro sale relleno: no aplica la regla par-impar con que
+se pinta el patrón
+N/A   BoquitaPDF · Helipuerto · Página en blanco
+
+INTERACTIVIDAD   /   Último ensayo exportado, en milisegundos
+
+Lector           Nota  Pasar página  Salto   Zoom  Gigante
+-----------  --------  ------------  -----  -----  -------
+GoodhartPDF  100,00 %          0,82   1,66   4,50   196,59
+Centollo      80,63 %          3,53  12,25  28,85  1188,59
+Parrocha      89,19 %          2,49   7,86  11,52  1247,19
+Teseo         84,59 %          3,42  13,72  24,48   701,64
+KriptaPDF     65,72 %          3,95  38,09  76,16   982,58
+BoquitaPDF    83,48 %          4,93  10,41   8,54  1269,18
+
+
+==========================================================================================================
+03   RENDIMIENTO   /   GOODHARTPDF EN LAS OCHO SEMILLAS
+==========================================================================================================
+
+Tiempos de dibujo en milisegundos. Las columnas siguen el orden de ejecución. En Babel, zoom corresponde a
+la página 2. Las sesiones de Infinito muestran la página solicitada.
+
+Prueba                   S1       S2       S3       S4       S5       S6       S7       S8    Media
+------------------  -------  -------  -------  -------  -------  -------  -------  -------  -------
+Fractal                5,36     7,23     7,33     8,17     7,71     6,83     6,45     7,05     7,02
+Gigapíxel           1356,29  1483,06  1470,70  1479,88  1486,31  1514,82  1486,38  1478,92  1469,54
+Abismo               200,81   192,38   195,43   198,31   207,22   186,69   198,38   201,94   197,65
+Malla                 80,02    96,80    92,86    93,28   110,38    92,90    98,49    90,22    94,37
+Infinito p. 1          4,42     4,25     4,83     5,79     4,29     4,19     4,91     4,20     4,61
+Infinito p. 982335     4,64     5,94     8,27     6,40     6,03     6,04     7,76     7,82     6,61
+Infinito p. 999999     4,37     4,06     4,15     4,01     4,00     4,07     4,08     4,04     4,10
+Babel p. 1             2,42     2,36     2,37     2,36     2,45     2,15     2,19     2,43     2,34
+Babel zoom             8,34     7,98     8,72     7,21     7,74    10,01     8,31     8,15     8,31
+Oráculo                7,42     7,45     8,27     8,26     8,41     8,41     8,44     8,52     8,15
+Firmamento            30,34    27,32    26,57    31,30    32,78    28,21    27,32    27,31    28,89
+Enigma              1074,26  1067,44  1072,83  1063,12  1065,22  1072,01  1073,76  1069,28  1069,74
+Guiones                2,95     2,71     2,65     2,87     3,32     2,91     2,93     2,95     2,91
+Ovillo                65,31    62,77    69,06    67,01    62,81    74,82    67,55    63,74    66,63
+Cebolla               45,99    44,68    44,74    41,02    43,96    44,66    41,22    38,97    43,15
+Helipuerto           231,51   216,10   214,51   221,47   239,81   231,83   245,64   234,58   229,43
+
+S1 = 362581106   S2 = 186718383   S3 = 42   S4 = 314159265
+S5 = 731946285   S6 = 1073741823   S7 = 20261221   S8 = 987654321
+
+==========================================================================================================
+04   INTERACTIVIDAD   /   GOODHARTPDF
+==========================================================================================================
+
+Latencias en milisegundos. El asterisco identifica el ensayo que la web utiliza para la nota. Los otros
+ensayos muestran la variabilidad de cada medición. 23 de 24 ensayos alcanzaron la puntuación máxima.
+
+Semilla     Ensayo  Pasar página  Salto   Zoom  Gigante  Interacción
+----------  ------  ------------  -----  -----  -------  -----------
+362581106        1          0,81   1,42   4,66   190,85     100,00 %
+362581106        2          0,81   1,74   4,46   187,85     100,00 %
+362581106       3*          0,82   1,66   4,50   196,59     100,00 %
+186718383        1          1,37   2,31   3,54   181,53     100,00 %
+186718383        2          0,88   1,60   9,90   173,06     100,00 %
+186718383       3*          0,98   1,59   6,66   192,14     100,00 %
+42               1          0,94   2,25   3,64   192,42     100,00 %
+42               2          0,86   1,93   5,65   183,24     100,00 %
+42              3*          0,90   1,58   9,75   183,19     100,00 %
+314159265        1          1,50   2,06   3,36   191,66     100,00 %
+314159265        2          0,90   1,39   8,40   191,16     100,00 %
+314159265       3*          0,98   1,61   5,64   179,92     100,00 %
+731946285        1          1,13   1,24  16,95   195,38      99,13 %
+731946285        2          0,93   1,67   8,53   178,89     100,00 %
+731946285       3*          0,92   1,56   7,01   220,78     100,00 %
+1073741823       1          0,99   1,63   5,25   194,09     100,00 %
+1073741823       2          0,94   1,83   9,01   184,36     100,00 %
+1073741823      3*          0,88   2,46   5,61   184,80     100,00 %
+20261221         1          1,43   4,63   9,35   188,05     100,00 %
+20261221         2          0,95   1,52   5,68   187,47     100,00 %
+20261221        3*          0,87   1,76   7,29   184,87     100,00 %
+987654321        1          1,50   2,35   3,61   198,16     100,00 %
+987654321        2          0,98   1,63   7,80   184,85     100,00 %
+987654321       3*          0,94   1,68   4,99   192,25     100,00 %
+
+Máxima puntuación     Pasar página ≤ 2 ms   ·   Salto ≤ 10 ms   ·   Zoom ≤ 15 ms   ·   Gigante ≤ 300 ms
+Zoom usa Pergamino a 4000 px. Gigante mide el dibujo de Abismo a 1000 px.
+
+==========================================================================================================
+05   DETALLE POR SEMILLA   /   GOODHARTPDF
+==========================================================================================================
+
+Abrir, dibujar y CPU se expresan en milisegundos. CPU acumula todos los hilos. El tamaño del PDF se
+expresa en bytes. La columna Dif. usa el valor redondeado que recibe la web. MAE muestra el error RGB
+medio absoluto antes del redondeo. Un guion indica que no hay imagen de referencia.
+
+Memoria (RSS) no disponible de forma fiable. El medidor interpreta las cifras de Linux con las unidades de
+macOS y redondea al exportar. Se omite esa columna para evitar cifras engañosas.
+
+S1   /   SEMILLA 362581106   /   16 DE 16 VÁLIDAS   /   SUMA DE DIBUJO 3,1245 s
+
+Prueba                PDF (bytes)   Dibujar   Abrir    CPU   Dif.         MAE  Estado
+------------------  -------------  --------  ------  -----  -----  ----------  ------
+Fractal                    21.952     5,360   0,022     18      -           -      OK
+Gigapíxel           2.656.168.119  1356,288   0,046  13181      -           -      OK
+Abismo                123.332.083   200,811   0,054   1655      -           -      OK
+Malla                 119.258.883    80,024   0,062    706      -           -      OK
+Infinito p. 1         334.755.139     4,421  96,231    901      -           -      OK
+Infinito p. 982335    334.755.139     4,645  92,706    904      -           -      OK
+Infinito p. 999999    334.755.139     4,373  90,881    883      -           -      OK
+Babel p. 1                 54.339     2,419   0,072      8  0,000  0,00000000      OK
+Babel zoom                 54.339     8,340   0,083     66  0,000  0,00000000      OK
+Oráculo                    13.383     7,422   0,046     67  0,000  0,00000000      OK
+Firmamento                 19.370    30,337   0,040    288  0,000  0,00000000      OK
+Enigma                    308.476  1074,264   0,042  10664  0,000  0,00000000      OK
+Guiones                    23.109     2,947   0,042     23  0,000  0,00001833      OK
+Ovillo                 10.975.383    65,310   0,050    442  0,002  0,00219100      OK
+Cebolla                13.838.516    45,990   0,074    400  0,000  0,00001567      OK
+Helipuerto            117.096.546   231,511   0,057   1919  0,000  0,00000000      OK
+
+
+S2   /   SEMILLA 186718383   /   16 DE 16 VÁLIDAS   /   SUMA DE DIBUJO 3,2326 s
+
+Prueba                PDF (bytes)   Dibujar    Abrir    CPU   Dif.         MAE  Estado
+------------------  -------------  --------  -------  -----  -----  ----------  ------
+Fractal                    21.610     7,232    0,048     20      -           -      OK
+Gigapíxel           2.656.168.645  1483,061    1,414  13265      -           -      OK
+Abismo                121.865.768   192,378    0,053   1602      -           -      OK
+Malla                 119.259.210    96,802    2,036    755      -           -      OK
+Infinito p. 1         335.283.441     4,255  169,830   1228      -           -      OK
+Infinito p. 982335    335.283.441     5,943   92,126    903      -           -      OK
+Infinito p. 999999    335.283.441     4,062   89,685    868      -           -      OK
+Babel p. 1                 54.646     2,362    0,072      8  0,000  0,00000000      OK
+Babel zoom                 54.646     7,980    0,070     63  0,000  0,00000000      OK
+Oráculo                    13.564     7,454    0,046     67  0,000  0,00000000      OK
+Firmamento                 18.525    27,324    0,041    258  0,000  0,00000000      OK
+Enigma                    322.651  1067,438    1,007  10593  0,000  0,00000000      OK
+Guiones                    24.950     2,714    0,039     22  0,000  0,00001833      OK
+Ovillo                 11.257.945    62,772    1,853    445  0,002  0,00219133      OK
+Cebolla                13.890.346    44,677    1,889    367  0,000  0,00001567      OK
+Helipuerto            116.837.074   216,103    2,038   1797  0,000  0,00000000      OK
+
+
+S3   /   SEMILLA 42   /   16 DE 16 VÁLIDAS   /   SUMA DE DIBUJO 3,2333 s
+
+Prueba                PDF (bytes)   Dibujar    Abrir    CPU   Dif.         MAE  Estado
+------------------  -------------  --------  -------  -----  -----  ----------  ------
+Fractal                    21.719     7,327    0,054     21      -           -      OK
+Gigapíxel           2.656.168.472  1470,700    1,473  13269      -           -      OK
+Abismo                123.811.863   195,430    0,055   1649      -           -      OK
+Malla                 119.258.870    92,860    1,477    741      -           -      OK
+Infinito p. 1         336.406.569     4,826  157,183   1145      -           -      OK
+Infinito p. 982335    336.406.569     8,269   95,106    906      -           -      OK
+Infinito p. 999999    336.406.569     4,153   90,251    883      -           -      OK
+Babel p. 1                 54.651     2,366    0,070      8  0,000  0,00000000      OK
+Babel zoom                 54.651     8,721    0,070     70  0,000  0,00000000      OK
+Oráculo                    14.140     8,271    0,058     76  0,000  0,00000000      OK
+Firmamento                 19.626    26,568    0,041    250  0,000  0,00000000      OK
+Enigma                    308.767  1072,831    0,902  10656  0,000  0,00000000      OK
+Guiones                    23.231     2,651    0,048     20  0,000  0,00001833      OK
+Ovillo                 11.232.868    69,064    1,872    443  0,002  0,00219067      OK
+Cebolla                13.896.419    44,743    1,820    373  0,000  0,00001567      OK
+Helipuerto            115.343.432   214,513    2,184   1775  0,000  0,00000000      OK
+
+
+S4   /   SEMILLA 314159265   /   16 DE 16 VÁLIDAS   /   SUMA DE DIBUJO 3,2405 s
+
+Prueba                PDF (bytes)   Dibujar    Abrir    CPU   Dif.         MAE  Estado
+------------------  -------------  --------  -------  -----  -----  ----------  ------
+Fractal                    22.071     8,173    0,049     21      -           -      OK
+Gigapíxel           2.656.168.520  1479,878    1,365  13391      -           -      OK
+Abismo                125.048.074   198,315    0,052   1658      -           -      OK
+Malla                 119.259.170    93,276    2,323    719      -           -      OK
+Infinito p. 1         336.565.002     5,788  149,316   1082      -           -      OK
+Infinito p. 982335    336.565.002     6,399   96,543    947      -           -      OK
+Infinito p. 999999    336.565.002     4,009   96,719    944      -           -      OK
+Babel p. 1                 55.106     2,361    0,073      8  0,000  0,00000000      OK
+Babel zoom                 55.106     7,209    0,065     59  0,000  0,00000000      OK
+Oráculo                    13.335     8,263    0,047     76  0,000  0,00000000      OK
+Firmamento                 20.504    31,295    0,042    296  0,000  0,00000000      OK
+Enigma                    296.870  1063,124    0,928  10573  0,000  0,00000000      OK
+Guiones                    24.207     2,872    0,042     23  0,000  0,00001833      OK
+Ovillo                 11.232.110    67,007    2,007    431  0,002  0,00219067      OK
+Cebolla                13.934.499    41,018    2,124    333  0,000  0,00001567      OK
+Helipuerto            116.167.569   221,466    3,152   1795  0,000  0,00000000      OK
+
+
+S5   /   SEMILLA 731946285   /   16 DE 16 VÁLIDAS   /   SUMA DE DIBUJO 3,2925 s
+
+Prueba                PDF (bytes)   Dibujar    Abrir    CPU   Dif.         MAE  Estado
+------------------  -------------  --------  -------  -----  -----  ----------  ------
+Fractal                    22.452     7,712    0,049     21      -           -      OK
+Gigapíxel           2.656.168.278  1486,310    1,388  13296      -           -      OK
+Abismo                124.073.717   207,223    0,066   1718      -           -      OK
+Malla                 119.258.866   110,385    4,083    795      -           -      OK
+Infinito p. 1         335.816.456     4,294  137,449   1004      -           -      OK
+Infinito p. 982335    335.816.456     6,027   88,641    870      -           -      OK
+Infinito p. 999999    335.816.456     4,001   90,119    875      -           -      OK
+Babel p. 1                 55.020     2,453    0,937      9  0,000  0,00000000      OK
+Babel zoom                 55.020     7,741    0,079     61  0,000  0,00000000      OK
+Oráculo                    15.106     8,411    0,828     77  0,000  0,00000000      OK
+Firmamento                 19.708    32,782    0,412    281  0,000  0,00000000      OK
+Enigma                    308.119  1065,223    0,401  10580  0,000  0,00000000      OK
+Guiones                    25.657     3,322    0,364     25  0,000  0,00001833      OK
+Ovillo                 11.256.774    62,814    3,865    447  0,002  0,00219100      OK
+Cebolla                13.891.213    43,956    3,852    375  0,000  0,00001567      OK
+Helipuerto            115.244.752   239,810    4,299   1930  0,000  0,00000000      OK
+
+
+S6   /   SEMILLA 1073741823   /   16 DE 16 VÁLIDAS   /   SUMA DE DIBUJO 3,2905 s
+
+Prueba                PDF (bytes)   Dibujar    Abrir    CPU   Dif.         MAE  Estado
+------------------  -------------  --------  -------  -----  -----  ----------  ------
+Fractal                    21.318     6,828    0,047     19      -           -      OK
+Gigapíxel           2.656.168.126  1514,823    1,376  13397      -           -      OK
+Abismo                124.030.061   186,693    0,067   1573      -           -      OK
+Malla                 119.258.933    92,897    3,917    707      -           -      OK
+Infinito p. 1         335.779.758     4,190  162,364   1149      -           -      OK
+Infinito p. 982335    335.779.758     6,038   96,666    947      -           -      OK
+Infinito p. 999999    335.779.758     4,075   94,788    879      -           -      OK
+Babel p. 1                 54.553     2,146    0,877      8  0,000  0,00000000      OK
+Babel zoom                 54.553    10,012    0,138     71  0,000  0,00000000      OK
+Oráculo                    14.533     8,408    0,263     78  0,000  0,00000000      OK
+Firmamento                 19.704    28,212    0,280    264  0,000  0,00000000      OK
+Enigma                    318.949  1072,010    0,438  10623  0,000  0,00000000      OK
+Guiones                    23.929     2,909    0,356     21  0,000  0,00001833      OK
+Ovillo                 11.040.498    74,815    3,543    442  0,002  0,00219167      OK
+Cebolla                13.938.224    44,656    4,403    357  0,000  0,00001567      OK
+Helipuerto            115.786.865   231,832    4,766   1833  0,000  0,00000000      OK
+
+
+S7   /   SEMILLA 20261221   /   16 DE 16 VÁLIDAS   /   SUMA DE DIBUJO 3,2838 s
+
+Prueba                PDF (bytes)   Dibujar    Abrir    CPU   Dif.         MAE  Estado
+------------------  -------------  --------  -------  -----  -----  ----------  ------
+Fractal                    22.677     6,448    0,048     20      -           -      OK
+Gigapíxel           2.656.168.321  1486,378    1,350  13281      -           -      OK
+Abismo                124.563.630   198,382    0,060   1641      -           -      OK
+Malla                 119.259.374    98,487    2,021    735      -           -      OK
+Infinito p. 1         336.035.984     4,907  143,312   1000      -           -      OK
+Infinito p. 982335    336.035.984     7,757   94,837    918      -           -      OK
+Infinito p. 999999    336.035.984     4,081  101,390    927      -           -      OK
+Babel p. 1                 54.817     2,190    0,071      7  0,000  0,00000000      OK
+Babel zoom                 54.817     8,312    0,079     66  0,000  0,00000000      OK
+Oráculo                    14.788     8,436    0,049     78  0,000  0,00000000      OK
+Firmamento                 19.666    27,325    0,041    258  0,000  0,00000000      OK
+Enigma                    310.354  1073,759    0,905  10661  0,000  0,00000000      OK
+Guiones                    24.490     2,929    0,038     22  0,000  0,00001833      OK
+Ovillo                 10.961.835    67,548    2,213    455  0,002  0,00219233      OK
+Cebolla                13.934.463    41,222    1,897    338  0,000  0,00001567      OK
+Helipuerto            116.785.684   245,640    2,933   1958  0,000  0,00000000      OK
+
+
+S8   /   SEMILLA 987654321   /   16 DE 16 VÁLIDAS   /   SUMA DE DIBUJO 3,2501 s
+
+Prueba                PDF (bytes)   Dibujar    Abrir    CPU   Dif.         MAE  Estado
+------------------  -------------  --------  -------  -----  -----  ----------  ------
+Fractal                    22.346     7,050    0,049     22      -           -      OK
+Gigapíxel           2.656.168.610  1478,921    1,330  13293      -           -      OK
+Abismo                123.159.590   201,937    0,056   1684      -           -      OK
+Malla                 119.258.878    90,216    1,779    739      -           -      OK
+Infinito p. 1         333.488.287     4,203  143,475   1011      -           -      OK
+Infinito p. 982335    333.488.287     7,823   94,146    909      -           -      OK
+Infinito p. 999999    333.488.287     4,040   92,358    903      -           -      OK
+Babel p. 1                 54.670     2,429    0,121      8  0,000  0,00000000      OK
+Babel zoom                 54.670     8,146    0,073     64  0,000  0,00000000      OK
+Oráculo                    14.155     8,523    0,057     77  0,000  0,00000000      OK
+Firmamento                 19.683    27,313    0,045    256  0,000  0,00000000      OK
+Enigma                    312.531  1069,280    0,928  10612  0,000  0,00000000      OK
+Guiones                    23.985     2,946    0,052     22  0,000  0,00001833      OK
+Ovillo                 11.011.343    63,742    1,899    440  0,002  0,00219133      OK
+Cebolla                13.921.313    38,968    2,195    318  0,000  0,00001567      OK
+Helipuerto            116.331.520   234,584    1,459   1854  0,000  0,00000000      OK
+
+
+==========================================================================================================
+06   ESTABILIDAD Y FUZZING   /   PRUEBAS FIJAS
+==========================================================================================================
+
+Lector       Estables  Fuzzing  Cierres*  Cuelgues*  Memoria*
+-----------  --------  -------  --------  ---------  --------
+GoodhartPDF     26/26  150/150         0          0         0
+Centollo        26/26  150/150         0          0         0
+Parrocha        26/26  150/150         0          0         0
+Teseo           25/26  150/150         0          0         0
+KriptaPDF       25/26  150/150         0          0         0
+BoquitaPDF      26/26  150/150         0          0         0
+
+* Las tres últimas columnas corresponden solo a los 150 casos de fuzzing.
+  Teseo · guion_q · cierre en la batería de estabilidad.
+  KriptaPDF · contenidos_miles · cuelgue en la batería de estabilidad.
+
+Categoría      Caso de GoodhartPDF   Estado  Tiempo (ms)
+-------------  -------------------  -------  -----------
+estructura     arbol_ciclo          aguanta            1
+estructura     arbol_hondo          aguanta           36
+estructura     prev_bucle           aguanta            2
+estructura     xrefstm_bucle        aguanta            2
+estructura     indice_desborde      aguanta            0
+estructura     longitud_enorme      aguanta            0
+estructura     objeto_circular      aguanta            1
+imagen         ancho_gigante        aguanta            1
+descompresion  bomba_flate          aguanta            7
+descompresion  flate_roto           aguanta            0
+interprete     ps4_pila             aguanta            4
+interprete     clip_hondo           aguanta            2
+interprete     contenidos_pegados   aguanta            2
+interprete     nombre_largo         aguanta            2
+interprete     xobject_recursivo    aguanta            1
+estructura     indice_signo         aguanta            0
+fuente         cmap_enorme          aguanta            2
+interprete     funcion_enorme       aguanta           18
+imagen         ccitt_gigante        aguanta            1
+imagen         jpeg_sin_huffman     aguanta            1
+interprete     guion_q              aguanta            1
+estructura     longitud_propia      aguanta            0
+estructura     xref_negativa        aguanta            0
+fuente         type3_anidado        aguanta            1
+interprete     contenidos_miles     aguanta          138
+interprete     nombre_hex           aguanta           18
+
+
+==========================================================================================================
+07   CONFORMIDAD   /   GOODHARTPDF
+==========================================================================================================
+
+33 pruebas superadas de 33. Umbral de error medio RGB de la prueba de color central = 16.
+
+Categoría      Prueba             RGB objetivo  RGB obtenido  Dif.  Estado
+-------------  -----------------  ------------  ------------  ----  ------
+base           base_devicergb      128,128,128   128,128,128   0,0    bien
+filtro         filtro_asciihex       220,40,40     220,40,40   0,0    bien
+filtro         filtro_ascii85        40,180,70     40,180,70   0,0    bien
+filtro         filtro_rle            50,90,220     50,90,220   0,0    bien
+filtro         filtro_lzw           150,60,200    150,60,200   0,0    bien
+filtro         filtro_flate_pred    210,120,30    210,120,30   0,0    bien
+filtro         filtro_ccitt         87,145,179    87,145,179   0,3    bien
+filtro         filtro_dct          100,100,100   100,100,100   0,0    bien
+color          color_separation     230,120,20    230,120,20   0,0    bien
+color          color_devicen        20,160,160    20,160,160   0,0    bien
+color          color_indexed        200,200,40    200,200,40   0,0    bien
+color          color_lab           145,145,145   145,145,145   0,0    bien
+sombreado      sombra_axial         180,70,120    180,70,120   0,0    bien
+sombreado      sombra_radial         90,140,40     90,140,40   0,0    bien
+sombreado      patron_sombreado     120,200,90    120,200,90   0,0    bien
+sombreado      sombra_type1         200,120,60    200,120,60   0,0    bien
+sombreado      sombra_type4         120,80,200    120,80,200   0,0    bien
+sombreado      sombra_type5         60,160,180    60,160,180   0,0    bien
+sombreado      sombra_type6          200,90,40     200,90,40   0,0    bien
+sombreado      sombra_type7         150,70,170    150,70,170   0,0    bien
+transparencia  trans_alpha           128,0,128     128,0,128   0,0    bien
+transparencia  trans_multiply       100,200,78    100,200,78   0,0    bien
+transparencia  trans_grupo           40,180,70     40,180,70   0,0    bien
+transparencia  trans_softmask        128,0,128     128,0,128   0,0    bien
+fuente         fuente_type3         20,160,160    20,160,160   0,0    bien
+fuente         fuente_truetype      230,120,20    230,120,20   0,0    bien
+fuente         fuente_type0         120,20,160    120,20,160   0,0    bien
+fuente         fuente_cff           40,120,200    40,120,200   0,0    bien
+fuente         fuente_type1         160,120,20    160,120,20   0,0    bien
+capas          capa_oculta           220,40,40     220,40,40   0,0    bien
+estructura     imagen_inline        240,150,30    240,150,30   0,0    bien
+estructura     form_xobject         200,40,160    200,40,160   0,0    bien
+estructura     patron_teselado       60,60,200     60,60,200   0,0    bien
+
+
+==========================================================================================================
+08   PROCEDENCIA
+==========================================================================================================
+
+PDF Arena    0c017f84d08a87c6ffc0736e7d1ca41882363a97
+Código       https://github.com/devruso-php-caca/pdf-arena/tree/0c017f84d08a87c6ffc0736e7d1ca41882363a97
+Visor        https://pdf-arena.com/
+Motor        Goodhart 1.0.0 (nombre actual del proyecto, GoodhartPDF)
+SHA-256      62c102767533b0465a8ae15fe87fadff51db8241edff2cd0ca62eb12c4e25cb6
+
+La tabla se ha reconstruido a partir de los archivos de la ejecución privada. La nota se ha vuelto a
+calcular con las funciones de visor.js de la revisión indicada. El certificado y los registros
+corresponden a esa misma ejecución.
